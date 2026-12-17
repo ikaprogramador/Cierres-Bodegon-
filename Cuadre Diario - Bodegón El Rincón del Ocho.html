@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>Cuadre Diario - Bodegón El Rincón del Ocho</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y ESTILOS BASE DE ALTO CONTRASTE (BAJA VISIÓN - FONDO NEGRO)
+       ========================================================================== */
+    :root {
+      --base-font: 18px;
+      --bg: #000000;
+      --card: #121212;
+      --input-bg: #1c1c1c;
+      --border: #3a3a3a;
+      --border-strong: #5c5c5c;
+      --text: #ffffff;
+      --muted: #c8c8c8;
+      --green: #00e676;
+      --green-bg: #062113;
+      --amber: #ffb300;
+      --amber-bg: #261b00;
+      --blue: #40c4ff;
+      --blue-bg: #08202e;
+      --red: #ff5252;
+      --red-bg: #2b0b0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(0, 230, 118, 0.2);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 44px 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. FRANJA DE VISTA PREVIA COLABORADOR
+       ========================================================================== */
+    .preview-banner {
+      background-color: var(--blue-bg);
+      border: 2px solid var(--blue);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .preview-banner-text {
+      font-size: 0.92em;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    /* ==========================================================================
+       3. ENCABEZADO Y SELECTOR DE TAMAÑO DE LETRA
+       ========================================================================== */
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.35em;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: 0.2px;
+    }
+
+    .header-sub {
+      margin: 0 0 12px 0;
+      font-size: 0.9em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .font-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .font-label {
+      font-size: 0.85em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .font-btn {
+      min-width: 62px;
+      min-height: 46px;
+      padding: 8px 14px;
+      background-color: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.95em;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .font-btn.active {
+      background-color: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* ==========================================================================
+       4. PESTAÑAS PRINCIPALES Y SUB-PESTAÑAS 2x2
+       ========================================================================== */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      min-height: 58px;
+      padding: 12px 10px;
+      background-color: var(--card);
+      color: var(--muted);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.98em;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background-color: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .subtabs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .subtab-btn {
+      min-height: 58px;
+      padding: 10px 8px;
+      background-color: var(--card);
+      color: var(--muted);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95em;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .subtab-btn.active {
+      background-color: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* ==========================================================================
+       5. TARJETAS, FORMULARIOS Y BOTONES
+       ========================================================================== */
+    .card {
+      background-color: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-green {
+      background-color: var(--green-bg);
+      border: 2px solid var(--green);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-amber {
+      background-color: var(--amber-bg);
+      border: 2px solid var(--amber);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-red {
+      background-color: var(--red-bg);
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .card-title {
+      margin: 0 0 12px 0;
+      font-size: 1.12em;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .card-title.green { color: var(--green); }
+    .card-title.amber { color: var(--amber); }
+    .card-title.blue { color: var(--blue); }
+
+    label {
+      display: block;
+      font-size: 0.95em;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    label.first {
+      margin-top: 0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      font-size: 1.05em;
+      font-weight: 700;
+      font-family: inherit;
+      color-scheme: dark;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background-color: #242424;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      font-size: 0.92em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 360px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tarjeta automática de Día y Semana al elegir la Fecha */
+    .auto-date-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 400px) {
+      .auto-date-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auto-box {
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .auto-box-day {
+      background-color: var(--green-bg);
+      border: 2px solid var(--green);
+    }
+
+    .auto-box-week {
+      background-color: var(--blue-bg);
+      border: 2px solid var(--blue);
+    }
+
+    .auto-box-label {
+      display: block;
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .auto-box-value {
+      display: block;
+      font-size: 1.18em;
+      font-weight: 900;
+    }
+
+    .auto-box-day .auto-box-value {
+      color: var(--green);
+    }
+
+    .auto-box-week .auto-box-value {
+      color: var(--blue);
+    }
+
+    .auto-box-sub {
+      display: block;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.02em;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      background-color: var(--green);
+      color: #000000;
+    }
+
+    .btn-blue {
+      background-color: var(--blue);
+      color: #000000;
+    }
+
+    .btn-amber {
+      background-color: var(--amber);
+      color: #000000;
+    }
+
+    .btn-outline {
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+    }
+
+    .btn-danger {
+      background-color: var(--red-bg);
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+
+    .btn-sm {
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 0.9em;
+    }
+
+    /* ==========================================================================
+       6. TASAS BLOQUEADAS Y RESUMEN EN TIEMPO REAL
+       ========================================================================== */
+    .locked-rates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .locked-rate-box {
+      background-color: #000000;
+      border: 2px solid var(--amber);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .locked-rate-label {
+      display: block;
+      font-size: 0.8em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .locked-rate-val {
+      display: block;
+      font-size: 1.2em;
+      font-weight: 900;
+      color: var(--amber);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.98em;
+    }
+
+    .summary-row strong {
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .summary-total {
+      border-top: 2px solid var(--green);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 1.22em;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .summary-bcv {
+      margin-top: 6px;
+      font-size: 0.95em;
+      color: var(--amber);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       7. TECLADO PIN DE ALTO CONTRASTE
+       ========================================================================== */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .pin-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--border-strong);
+      background-color: transparent;
+    }
+
+    .pin-dot.filled {
+      background-color: var(--green);
+      border-color: var(--green);
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .pin-key {
+      min-height: 62px;
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      font-size: 1.35em;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pin-key:active {
+      background-color: var(--green);
+      color: #000000;
+    }
+
+    .pin-key.action {
+      font-size: 0.95em;
+      background-color: #1f1f1f;
+    }
+
+    .pin-key.enter {
+      background-color: var(--green);
+      color: #000000;
+      border-color: var(--green);
+    }
+
+    .pin-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85em;
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       8. DASHBOARD SEMANAL, KPIS, BARRAS Y GRÁFICO SVG DE TENDENCIAS
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .kpi-box {
+      background-color: #000000;
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-box.full {
+      grid-column: 1 / -1;
+      background-color: var(--green-bg);
+      border-color: var(--green);
+      text-align: center;
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.82em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      display: block;
+      font-size: 1.18em;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .kpi-box.full .kpi-val {
+      font-size: 1.65em;
+      color: var(--green);
+    }
+
+    .kpi-sub {
+      display: block;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 4px;
+    }
+
+    .delta-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85em;
+      font-weight: 900;
+    }
+
+    .delta-up {
+      background-color: #003b1d;
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+
+    .delta-down {
+      background-color: var(--red-bg);
+      border: 2px solid var(--red);
+      color: var(--red);
+    }
+
+    .delta-flat {
+      background-color: var(--input-bg);
+      border: 2px solid var(--border-strong);
+      color: var(--muted);
+    }
+
+    .day-card {
+      background-color: var(--input-bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .day-card.pending {
+      border-style: dashed;
+      border-color: #4a4a4a;
+    }
+
+    .day-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.98em;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background-color: #000000;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--green);
+      border-radius: 8px;
+    }
+
+    .week-btn-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--input-bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      display: block;
+    }
+
+    .week-btn-card.selected {
+      background-color: var(--blue-bg);
+      border-color: var(--blue);
+    }
+
+    /* Gráfico SVG de tendencias semanales (Alto Contraste) */
+    .trend-box {
+      background-color: #000000;
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .trend-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .trend-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.82em;
+      font-weight: 800;
+    }
+
+    .trend-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .legend-line {
+      display: inline-block;
+      width: 22px;
+      height: 0;
+      border-top-width: 4px;
+      border-top-style: solid;
+    }
+
+    .legend-line.sales {
+      border-top-color: var(--green);
+    }
+
+    .legend-line.trend {
+      border-top-color: var(--amber);
+      border-top-style: dashed;
+    }
+
+    .legend-line.avg {
+      border-top-color: var(--blue);
+      border-top-style: dotted;
+    }
+
+    .trend-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
+    .trend-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .trend-point-group {
+      cursor: pointer;
+    }
+
+    .trend-note {
+      margin: 8px 0 0 0;
+      font-size: 0.82em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       9. REGISTROS DE BASE DE DATOS Y EDITOR DE TASAS
+       ========================================================================== */
+    .item-box {
+      background-color: var(--card);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .week-tag {
+      display: inline-block;
+      background-color: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8em;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .item-detail {
+      font-size: 0.86em;
+      color: var(--muted);
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .rate-day-row {
+      background-color: #000000;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .rate-day-title {
+      font-size: 1em;
+      font-weight: 900;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    /* ==========================================================================
+       10. TOAST, MODAL DE CONFIRMACIÓN Y PIE DE PÁGINA
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 560px;
+      background-color: var(--green-bg);
+      color: var(--green);
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.95em;
+      font-weight: 900;
+      text-align: center;
+      z-index: 2000;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
+    }
+
+    .toast.error {
+      background-color: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 3000;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--card);
+      border: 2px solid var(--amber);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-title {
+      margin: 0 0 10px 0;
+      font-size: 1.15em;
+      font-weight: 900;
+      color: var(--amber);
+    }
+
+    .modal-msg {
+      margin: 0 0 18px 0;
+      font-size: 0.95em;
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- FRANJA DE VISTA PREVIA COLABORADOR (SOLO EN MODO PRUEBA DEL DUEÑO) -->
+    <div id="previewBanner" class="preview-banner hidden">
+      <div class="preview-banner-text">
+        👁️ Vista Previa del Colaborador (así verá el formulario desde su teléfono)
+      </div>
+      <button type="button" class="btn btn-blue btn-sm" style="margin-top:0;" onclick="salirVistaPreviaColaborador()">
+        ⬅️ Volver al Panel Dueño
+      </button>
+    </div>
+
+    <!-- ENCABEZADO Y CONTROLES DE ACCESIBILIDAD -->
+    <header class="header">
+      <h1>Bodegón El Rincón del Ocho</h1>
+      <p id="headerSubtitle" class="header-sub">Control de Cierre Diario y Dashboard Semanal</p>
+      <div class="font-controls" aria-label="Tamaño de letra">
+        <span class="font-label">Tamaño letra:</span>
+        <button type="button" id="fontBtn18" class="font-btn active" onclick="setFontSize(18)">A</button>
+        <button type="button" id="fontBtn21" class="font-btn" onclick="setFontSize(21)">A+</button>
+        <button type="button" id="fontBtn24" class="font-btn" onclick="setFontSize(24)">A++</button>
+      </div>
+    </header>
+
+    <!-- PESTAÑAS PRINCIPALES (OCULTAS EN MODO COLABORADOR) -->
+    <nav id="mainTabs" class="main-tabs" aria-label="Navegación principal">
+      <button type="button" id="tabForm" class="tab-btn active" onclick="switchMainTab('form')">
+        📝 Cargar Cierre
+      </button>
+      <button type="button" id="tabOwner" class="tab-btn" onclick="switchMainTab('owner')">
+        📊 Panel Dueño 🔒
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         VISTA 1: FORMULARIO DE CIERRE DIARIO (COLABORADOR Y DUEÑO)
+         ======================================================================== -->
+    <section id="viewForm">
+      <div class="card">
+        <h2 class="card-title green">📅 Fecha y Tasas Asignadas</h2>
+
+        <label for="inputFecha" class="first">Selecciona la Fecha</label>
+        <input type="date" id="inputFecha" />
+
+        <!-- CAJAS AUTOMÁTICAS DE DÍA Y SEMANA -->
+        <div class="auto-date-grid" aria-live="polite">
+          <div class="auto-box auto-box-day">
+            <span class="auto-box-label">Día de la semana</span>
+            <span id="autoDiaValor" class="auto-box-value">--</span>
+          </div>
+          <div class="auto-box auto-box-week">
+            <span class="auto-box-label">Semana del año</span>
+            <span id="autoSemanaValor" class="auto-box-value">--</span>
+            <span id="autoSemanaRango" class="auto-box-sub">--</span>
+          </div>
+        </div>
+
+        <!-- TASAS BLOQUEADAS DEL DÍA -->
+        <div class="card-amber">
+          <div id="lockedRatesTitle" class="card-title amber" style="margin-bottom:6px; font-size:1em;">
+            🔒 Tasas asignadas
+          </div>
+          <div class="locked-rates-grid">
+            <div class="locked-rate-box">
+              <span class="locked-rate-label">Tasa BCV (Bs./$)</span>
+              <span id="displayTasaBcv" class="locked-rate-val">0.00</span>
+            </div>
+            <div class="locked-rate-box">
+              <span class="locked-rate-label">Tasa Bodegón (Bs./$)</span>
+              <span id="displayTasaBodegon" class="locked-rate-val">0.00</span>
+            </div>
+          </div>
+          <div id="rateMissingAlert" class="card-red hidden">
+            ⚠️ Este día aún no tiene tasas asignadas por el dueño. Solicita el enlace actualizado antes de enviar el cierre.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">💰 Montos del Cierre Diario</h2>
+
+        <label for="inpEfectivo" class="first">Efectivo Bs.</label>
+        <input type="number" id="inpEfectivo" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+
+        <label for="inpPagoMovil">Pago Móvil Bs.</label>
+        <input type="number" id="inpPagoMovil" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+
+        <label for="inpPuntoVzla">Punto Venezuela (Bs.)</label>
+        <input type="number" id="inpPuntoVzla" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+
+        <label for="inpPuntoTesoro">Punto Tesoro (Bs.)</label>
+        <input type="number" id="inpPuntoTesoro" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+
+        <label for="inpPuntoBnc">Punto BNC (Bs.)</label>
+        <input type="number" id="inpPuntoBnc" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+
+        <label for="inpBiopago">Biopago Venezuela (Bs.)</label>
+        <input type="number" id="inpBiopago" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+
+        <label for="inpDivisas">Divisas Efectivo ($)</label>
+        <input type="number" id="inpDivisas" inputmode="decimal" step="0.01" min="0" value="0" oninput="calcularFormulario()" />
+      </div>
+
+      <!-- RESUMEN EN TIEMPO REAL -->
+      <div class="card-green">
+        <h2 class="card-title green">🧮 Resumen del Día</h2>
+        <div class="summary-row">
+          <span>Total Bolívares:</span>
+          <strong id="resTotalBs">0,00 Bs.</strong>
+        </div>
+        <div class="summary-row">
+          <span>Bs. en Divisas (Bodegón):</span>
+          <strong id="resBsDiv">$ 0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Divisas Efectivo:</span>
+          <strong id="resDivEfec">$ 0.00</strong>
+        </div>
+        <div class="summary-row summary-total">
+          <span>TOTAL VENTAS ($):</span>
+          <strong id="resTotalUsdBodegon">$ 0.00</strong>
+        </div>
+        <div class="summary-row summary-bcv">
+          <span>Referencia Tasa BCV:</span>
+          <strong id="resTotalUsdBcv">$ 0.00</strong>
+        </div>
+
+        <button type="button" id="btnEnviarWa" class="btn btn-green" onclick="enviarPorWhatsApp()">
+          📲 Enviar Cierre por WhatsApp
+        </button>
+        <button type="button" id="btnCopiarReporte" class="btn btn-blue" onclick="copiarReporteFormulario()">
+          📋 Copiar Reporte y Código
+        </button>
+        <button type="button" id="btnGuardarDirecto" class="btn btn-amber" onclick="guardarDirectoDueno()">
+          💾 Guardar Directo en mi Base de Datos
+        </button>
+        <button type="button" class="btn btn-outline" onclick="limpiarMontosFormulario()">
+          🧹 Limpiar Montos a 0
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 2: ACCESO CON PIN DEL DUEÑO
+         ======================================================================== -->
+    <section id="viewPin" class="card hidden">
+      <h2 class="card-title green" style="text-align:center;">🔒 Acceso Protegido - Panel Dueño</h2>
+      <p style="text-align:center; color:var(--muted); margin:0;">
+        Ingresa tu PIN de 4 dígitos para entrar al Dashboard, Tasas y Base de Datos.
+      </p>
+
+      <div class="pin-dots" aria-label="Dígitos ingresados">
+        <div id="pinDot0" class="pin-dot"></div>
+        <div id="pinDot1" class="pin-dot"></div>
+        <div id="pinDot2" class="pin-dot"></div>
+        <div id="pinDot3" class="pin-dot"></div>
+      </div>
+
+      <div class="pin-keypad">
+        <button type="button" class="pin-key" onclick="pinPush(1)">1</button>
+        <button type="button" class="pin-key" onclick="pinPush(2)">2</button>
+        <button type="button" class="pin-key" onclick="pinPush(3)">3</button>
+        <button type="button" class="pin-key" onclick="pinPush(4)">4</button>
+        <button type="button" class="pin-key" onclick="pinPush(5)">5</button>
+        <button type="button" class="pin-key" onclick="pinPush(6)">6</button>
+        <button type="button" class="pin-key" onclick="pinPush(7)">7</button>
+        <button type="button" class="pin-key" onclick="pinPush(8)">8</button>
+        <button type="button" class="pin-key" onclick="pinPush(9)">9</button>
+        <button type="button" class="pin-key action" onclick="pinBackspace()">⌫ Borrar</button>
+        <button type="button" class="pin-key" onclick="pinPush(0)">0</button>
+        <button type="button" class="pin-key enter" onclick="pinSubmit()">OK</button>
+      </div>
+
+      <p id="pinHint" class="pin-hint">PIN inicial por defecto: 1234</p>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 3: PANEL DUEÑO (DASHBOARD, TASAS, BASE DE DATOS, AJUSTES)
+         ======================================================================== -->
+    <section id="viewOwner" class="hidden">
+      <div class="subtabs-grid" aria-label="Secciones del Panel Dueño">
+        <button type="button" id="subDash" class="subtab-btn active" onclick="switchOwnerSubtab('dash')">
+          📈 Dashboard
+        </button>
+        <button type="button" id="subRates" class="subtab-btn" onclick="switchOwnerSubtab('rates')">
+          💱 Tasas y Enlace
+        </button>
+        <button type="button" id="subDb" class="subtab-btn" onclick="switchOwnerSubtab('db')">
+          📊 Base de Datos
+        </button>
+        <button type="button" id="subSettings" class="subtab-btn" onclick="switchOwnerSubtab('settings')">
+          ⚙️ Ajustes
+        </button>
+      </div>
+
+      <!-- SUB-PESTAÑA 1: DASHBOARD SEMANAL -->
+      <div id="ownerSubDash">
+        <div class="card">
+          <h2 class="card-title blue">📈 Control de Ventas por Semana</h2>
+          <label for="dashWeekSelect" class="first">Seleccionar Semana</label>
+          <select id="dashWeekSelect" onchange="alCambiarSemanaDashboard()"></select>
+          <div id="dashKpis"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title green">🗓️ Control Diario (Lunes a Domingo)</h2>
+          <div id="dashDailyList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title amber">💳 Desglose por Método de Pago</h2>
+          <div id="dashMethodsList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📊 Comparativo de Ventas por Semana</h2>
+          <p style="margin:0 0 10px 0; color:var(--muted); font-size:0.88em;">
+            Visualiza el comportamiento semanal con su línea de tendencia y toca cualquier punto o semana para ver su detalle arriba.
+          </p>
+          <div id="dashTrendChart"></div>
+          <div id="dashWeeksCompare"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PESTAÑA 2: TASAS SEMANALES Y ENLACE COLABORADOR -->
+      <div id="ownerSubRates" class="hidden">
+        <div class="card">
+          <h2 class="card-title amber">⚡ Atajo: Aplicar a Toda la Semana</h2>
+          <div class="grid-2">
+            <div>
+              <label for="quickBcv" class="first">Tasa BCV</label>
+              <input type="number" id="quickBcv" inputmode="decimal" step="0.01" placeholder="Ej: 917.11" />
+            </div>
+            <div>
+              <label for="quickBodegon" class="first">Tasa Bodegón</label>
+              <input type="number" id="quickBodegon" inputmode="decimal" step="0.01" placeholder="Ej: 960.40" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-amber" onclick="aplicarTasasATodosLosDias()">
+            ⚡ Aplicar a todos los días
+          </button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">💱 Tasas por Día (Lunes a Domingo)</h2>
+          <div id="ratesEditorContainer"></div>
+          <button type="button" class="btn btn-green" onclick="guardarTasasSemanales()">
+            💾 Guardar Tasas
+          </button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title blue">🔗 Enlace para tu Colaborador</h2>
+          <p style="margin:0 0 10px 0; color:var(--muted); font-size:0.88em;">
+            Este enlace incluye tu número de WhatsApp y las tasas bloqueadas de la semana.
+          </p>
+          <textarea id="collabLinkPreview" readonly rows="3"></textarea>
+          <button type="button" class="btn btn-blue" onclick="copiarEnlaceColaborador()">
+            📋 Copiar Enlace para Colaborador
+          </button>
+          <button type="button" class="btn btn-green" onclick="enviarEnlacePorWhatsApp()">
+            📲 Enviar Enlace por WhatsApp
+          </button>
+          <button type="button" class="btn btn-outline" onclick="activarVistaPreviaColaborador()">
+            👁️ Probar Vista Colaborador
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-PESTAÑA 3: BASE DE DATOS -->
+      <div id="ownerSubDb" class="hidden">
+        <div class="card">
+          <h2 class="card-title blue">📥 Importar Cierre desde WhatsApp</h2>
+          <label for="inputImportarWa" class="first">Pega el mensaje completo o el código CIERRE:...</label>
+          <textarea id="inputImportarWa" rows="4" placeholder="Pega aquí el mensaje recibido por WhatsApp..."></textarea>
+          <button type="button" class="btn btn-blue" onclick="importarDesdeWhatsApp()">
+            📥 Cargar a Base de Datos
+          </button>
+        </div>
+
+        <div class="card">
+          <label for="dbWeekFilter" class="first">📅 Filtrar por Semana</label>
+          <select id="dbWeekFilter" onchange="renderBaseDeDatos()"></select>
+
+          <div id="dbQuickSummary" style="margin-top:14px;"></div>
+
+          <button type="button" class="btn btn-green" onclick="exportarCSV()">
+            📤 Exportar a Excel (CSV)
+          </button>
+          <button type="button" id="btnLimpiarSemana" class="btn btn-danger" onclick="confirmarLimpiarSemana()">
+            🗑️ Limpiar Semana Seleccionada
+          </button>
+        </div>
+
+        <div id="dbRecordsList"></div>
+      </div>
+
+      <!-- SUB-PESTAÑA 4: AJUSTES -->
+      <div id="ownerSubSettings" class="hidden">
+        <div class="card">
+          <h2 class="card-title blue">📱 WhatsApp del Dueño</h2>
+          <label for="inputOwnerWa" class="first">Número con código de país (sin + ni espacios)</label>
+          <input type="tel" id="inputOwnerWa" placeholder="Ej: 584121234567" />
+          <button type="button" class="btn btn-blue" onclick="guardarWhatsAppDueno()">
+            💾 Guardar Número de WhatsApp
+          </button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title amber">🔑 Cambiar PIN de Seguridad</h2>
+          <label for="inputNewPin" class="first">Nuevo PIN (4 dígitos numéricos)</label>
+          <input type="password" id="inputNewPin" inputmode="numeric" maxlength="4" placeholder="Ej: 4820" />
+          <button type="button" class="btn btn-amber" onclick="guardarNuevoPin()">
+            🔑 Actualizar PIN
+          </button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🛠️ Herramientas y Sesión</h2>
+          <button type="button" class="btn btn-outline" onclick="activarVistaPreviaColaborador()">
+            👁️ Probar Vista Colaborador
+          </button>
+          <button type="button" class="btn btn-outline" onclick="cerrarSesionDueno()">
+            🔒 Cerrar Sesión del Panel
+          </button>
+          <button type="button" class="btn btn-danger" onclick="confirmarRestaurarEjemplo()">
+            🔄 Restaurar Datos de Ejemplo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+      © 2026 Lisandro Peralta - Todos los derechos reservados
+    </footer>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toastEl" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- MODAL DE CONFIRMACIÓN ACCESIBLE -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title">Confirmar</h3>
+      <p id="modalMsg" class="modal-msg"></p>
+      <div class="grid-2">
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:0;" onclick="cerrarModal()">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-green btn-sm" style="margin-top:0;" onclick="confirmarModal()">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. ALMACENAMIENTO SEGURO CON RESPALDO EN MEMORIA (CERO ERRORES EN IFRAME)
+         ======================================================================== */
+      const memStore = {};
+      const SafeStorage = {
+        getItem: function (key) {
+          try {
+            const val = window.localStorage.getItem(key);
+            return val !== null ? val : (key in memStore ? memStore[key] : null);
+          } catch (e) {
+            return key in memStore ? memStore[key] : null;
+          }
+        },
+        setItem: function (key, value) {
+          memStore[key] = String(value);
+          try {
+            window.localStorage.setItem(key, String(value));
+          } catch (e) {
+            // Respaldo silencioso en memoria
+          }
+        },
+        removeItem: function (key) {
+          delete memStore[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            // Respaldo silencioso en memoria
+          }
+        }
+      };
+
+      /* ========================================================================
+         2. CONSTANTES Y ESTADO GLOBAL
+         ======================================================================== */
+      const KEYS = {
+        DB: 'bodegon_ocho_db_v3',
+        RATES: 'bodegon_ocho_rates_v3',
+        PIN: 'bodegon_ocho_pin_v3',
+        WA: 'bodegon_ocho_wa_v3',
+        FONT: 'bodegon_ocho_font_v3'
+      };
+
+      const DIAS_SEMANA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+      const state = {
+        isUrlCollabMode: false,
+        isPreviewCollabMode: false,
+        isOwnerUnlocked: false,
+        activeMainTab: 'form',
+        activeOwnerSubtab: 'dash',
+        pinBuffer: '',
+        selectedDashWeek: '',
+        modalAction: null,
+        toastTimer: null,
+        urlOverrideWa: '',
+        urlOverrideRates: null
+      };
+
+      /* ========================================================================
+         3. UTILIDADES SEGURAS (BASE64 UTF-8, FORMATO, PORTAPAPELES, FECHAS)
+         ======================================================================== */
+      function toBase64Utf8(str) {
+        try {
+          if (typeof TextEncoder !== 'undefined') {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+              bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+          }
+          return btoa(unescape(encodeURIComponent(str)));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function fromBase64Utf8(b64) {
+        try {
+          const bin = atob(b64);
+          if (typeof TextDecoder !== 'undefined') {
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+              bytes[i] = bin.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+          }
+          return decodeURIComponent(escape(bin));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function num(v) {
+        const n = parseFloat(v);
+        return isNaN(n) || !isFinite(n) || n < 0 ? 0 : n;
+      }
+
+      function fmtBs(v) {
+        const n = Number(v) || 0;
+        try {
+          return n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.';
+        } catch (e) {
+          return n.toFixed(2) + ' Bs.';
+        }
+      }
+
+      function fmtUsd(v) {
+        const n = Number(v) || 0;
+        return '$ ' + n.toFixed(2);
+      }
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copiarTextoSeguro(texto) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = texto;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return true;
+        } catch (e) {
+          // Respaldo abajo
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto);
+            return true;
+          }
+        } catch (e) {
+          return false;
+        }
+        return false;
+      }
+
+      /**
+       * Devuelve la fecha local actual en formato YYYY-MM-DD sin desfases UTC.
+       */
+      function hoyLocalYYYYMMDD() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      /**
+       * Calcula el día de la semana exacto para una fecha YYYY-MM-DD usando fecha local.
+       */
+      function obtenerDiaDesdeFechaLocal(fechaStr) {
+        if (!fechaStr || !/^\d{4}-\d{2}-\d{2}$/.test(fechaStr)) return 'Lunes';
+        const parts = fechaStr.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        const jsDay = dt.getDay(); // 0=Domingo, 1=Lunes ... 6=Sábado
+        const map = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+        return map[jsDay] || 'Lunes';
+      }
+
+      /**
+       * Calcula número de semana ISO-8601, código AAAA-SXX y rango Lunes-Domingo.
+       */
+      function obtenerSemanaISO(fechaStr) {
+        if (!fechaStr || !/^\d{4}-\d{2}-\d{2}$/.test(fechaStr)) {
+          return { anio: 0, semana: 0, codigo: 'SIN-SEM', etiqueta: 'Sin semana', rango: '' };
+        }
+        const parts = fechaStr.split('-').map(Number);
+        const y = parts[0], m = parts[1], d = parts[2];
+        const utcDate = new Date(Date.UTC(y, m - 1, d));
+        const dayNum = utcDate.getUTCDay() || 7; // 1=Lunes ... 7=Domingo
+
+        // El jueves de la semana determina el año y número de semana ISO
+        const thursday = new Date(utcDate.getTime());
+        thursday.setUTCDate(thursday.getUTCDate() + 4 - dayNum);
+        const isoYear = thursday.getUTCFullYear();
+        const yearStart = new Date(Date.UTC(isoYear, 0, 1));
+        const isoWeek = Math.ceil((((thursday - yearStart) / 86400000) + 1) / 7);
+        const semPad = String(isoWeek).padStart(2, '0');
+
+        const lunes = new Date(utcDate.getTime());
+        lunes.setUTCDate(lunes.getUTCDate() - (dayNum - 1));
+        const domingo = new Date(lunes.getTime());
+        domingo.setUTCDate(domingo.getUTCDate() + 6);
+
+        const fmtC = function (dt) {
+          return String(dt.getUTCDate()).padStart(2, '0') + '/' + String(dt.getUTCMonth() + 1).padStart(2, '0');
+        };
+
+        return {
+          anio: isoYear,
+          semana: isoWeek,
+          codigo: isoYear + '-S' + semPad,
+          etiqueta: 'Semana ' + isoWeek + ' - ' + isoYear,
+          rango: fmtC(lunes) + ' al ' + fmtC(domingo)
+        };
+      }
+
+      /* ========================================================================
+         4. TOAST Y MODAL ACCESIBLE (SIN ALERT NI CONFIRM)
+         ======================================================================== */
+      function mostrarToast(mensaje, tipo) {
+        const el = byId('toastEl');
+        if (!el) return;
+        el.textContent = mensaje;
+        el.className = 'toast' + (tipo === 'error' ? ' error' : '');
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 3600);
+      }
+
+      function abrirModal(titulo, mensaje, onConfirm) {
+        const ov = byId('modalOverlay');
+        if (!ov) return;
+        byId('modalTitle').textContent = titulo;
+        byId('modalMsg').textContent = mensaje;
+        state.modalAction = onConfirm;
+        ov.classList.remove('hidden');
+      }
+
+      window.cerrarModal = function () {
+        const ov = byId('modalOverlay');
+        if (ov) ov.classList.add('hidden');
+        state.modalAction = null;
+      };
+
+      window.confirmarModal = function () {
+        const fn = state.modalAction;
+        window.cerrarModal();
+        if (typeof fn === 'function') {
+          try { fn(); } catch (e) { mostrarToast('Error al ejecutar acción.', 'error'); }
+        }
+      };
+
+      /* ========================================================================
+         5. GESTIÓN DE DATOS (TASAS, REGISTROS, PIN, WHATSAPP)
+         ======================================================================== */
+      function crearTasasPorDefecto() {
+        const obj = {};
+        DIAS_SEMANA.forEach(function (dia) {
+          obj[dia] = { bcv: 917.11, bodegon: 960.40 };
+        });
+        return obj;
+      }
+
+      function construirRegistro(raw) {
+        const fecha = (raw && raw.fecha && /^\d{4}-\d{2}-\d{2}$/.test(raw.fecha))
+          ? raw.fecha
+          : hoyLocalYYYYMMDD();
+        const dia = obtenerDiaDesdeFechaLocal(fecha);
+        const tasaBcv = num(raw.tasaBcv);
+        const tasaBodegon = num(raw.tasaBodegon);
+        const efectivo = num(raw.efectivo);
+        const pagoMovil = num(raw.pagoMovil);
+        const puntoVzla = num(raw.puntoVzla);
+        const puntoTesoro = num(raw.puntoTesoro);
+        const puntoBnc = num(raw.puntoBnc);
+        const biopago = num(raw.biopago);
+        const divisas = num(raw.divisas);
+
+        const totalBs = efectivo + pagoMovil + puntoVzla + puntoTesoro + puntoBnc + biopago;
+        const totalBsDivBodegon = tasaBodegon > 0 ? totalBs / tasaBodegon : 0;
+        const totalUsdBodegon = totalBsDivBodegon + divisas;
+        const totalUsdBcv = (tasaBcv > 0 ? totalBs / tasaBcv : 0) + divisas;
+        const sem = obtenerSemanaISO(fecha);
+
+        return {
+          id: raw.id || (Date.now() + Math.floor(Math.random() * 1000)),
+          fecha: fecha,
+          dia: dia,
+          semanaCodigo: sem.codigo,
+          semanaEtiqueta: sem.etiqueta,
+          semanaRango: sem.rango,
+          tasaBcv: tasaBcv,
+          tasaBodegon: tasaBodegon,
+          efectivo: efectivo,
+          pagoMovil: pagoMovil,
+          puntoVzla: puntoVzla,
+          puntoTesoro: puntoTesoro,
+          puntoBnc: puntoBnc,
+          biopago: biopago,
+          divisas: divisas,
+          totalBs: totalBs,
+          totalBsDivBodegon: totalBsDivBodegon,
+          totalUsdBodegon: totalUsdBodegon,
+          totalUsdBcv: totalUsdBcv
+        };
+      }
+
+      function crearRegistrosEjemplo() {
+        return [
+          construirRegistro({
+            id: 1764160000001,
+            fecha: '2026-11-26',
+            tasaBcv: 902.40,
+            tasaBodegon: 945.00,
+            efectivo: 35000,
+            pagoMovil: 65000,
+            puntoVzla: 75000,
+            puntoTesoro: 35000,
+            puntoBnc: 25000,
+            biopago: 25000,
+            divisas: 20
+          }),
+          construirRegistro({
+            id: 1764850000002,
+            fecha: '2026-12-04',
+            tasaBcv: 908.20,
+            tasaBodegon: 950.00,
+            efectivo: 48000,
+            pagoMovil: 82000,
+            puntoVzla: 95000,
+            puntoTesoro: 45000,
+            puntoBnc: 38000,
+            biopago: 32000,
+            divisas: 35
+          }),
+          construirRegistro({
+            id: 1765450000003,
+            fecha: '2026-12-11',
+            tasaBcv: 912.50,
+            tasaBodegon: 955.00,
+            efectivo: 15000,
+            pagoMovil: 38000,
+            puntoVzla: 42000,
+            puntoTesoro: 21000,
+            puntoBnc: 18500,
+            biopago: 18300,
+            divisas: 45
+          }),
+          construirRegistro({
+            id: 1765540000004,
+            fecha: '2026-12-12',
+            tasaBcv: 912.50,
+            tasaBodegon: 955.00,
+            efectivo: 24000,
+            pagoMovil: 51000,
+            puntoVzla: 58000,
+            puntoTesoro: 34000,
+            puntoBnc: 28000,
+            biopago: 24650,
+            divisas: 60
+          }),
+          construirRegistro({
+            id: 1765800000005,
+            fecha: '2026-12-15',
+            tasaBcv: 917.11,
+            tasaBodegon: 960.395,
+            efectivo: 20000,
+            pagoMovil: 42079,
+            puntoVzla: 50000,
+            puntoTesoro: 30000,
+            puntoBnc: 25000,
+            biopago: 25000,
+            divisas: 0
+          }),
+          construirRegistro({
+            id: 1765890000006,
+            fecha: '2026-12-16',
+            tasaBcv: 917.11,
+            tasaBodegon: 960.40,
+            efectivo: 40000,
+            pagoMovil: 68000,
+            puntoVzla: 72000,
+            puntoTesoro: 42000,
+            puntoBnc: 35000,
+            biopago: 31120,
+            divisas: 35
+          })
+        ];
+      }
+
+      function obtenerTasas() {
+        if (state.isUrlCollabMode && state.urlOverrideRates) {
+          return state.urlOverrideRates;
+        }
+        try {
+          const raw = SafeStorage.getItem(KEYS.RATES);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const res = crearTasasPorDefecto();
+              DIAS_SEMANA.forEach(function (d) {
+                if (parsed[d]) {
+                  res[d] = { bcv: num(parsed[d].bcv), bodegon: num(parsed[d].bodegon) };
+                }
+              });
+              return res;
+            }
+          }
+        } catch (e) {
+          // Usar tasas por defecto
+        }
+        const def = crearTasasPorDefecto();
+        SafeStorage.setItem(KEYS.RATES, JSON.stringify(def));
+        return def;
+      }
+
+      function guardarTasas(tasasObj) {
+        SafeStorage.setItem(KEYS.RATES, JSON.stringify(tasasObj));
+      }
+
+      function obtenerRegistros() {
+        try {
+          const raw = SafeStorage.getItem(KEYS.DB);
+          if (raw === null) {
+            const ej = crearRegistrosEjemplo();
+            SafeStorage.setItem(KEYS.DB, JSON.stringify(ej));
+            return ej;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed.map(construirRegistro);
+          }
+        } catch (e) {
+          // Respaldo seguro
+        }
+        return [];
+      }
+
+      function guardarRegistros(arr) {
+        SafeStorage.setItem(KEYS.DB, JSON.stringify(arr));
+      }
+
+      function obtenerPin() {
+        const p = SafeStorage.getItem(KEYS.PIN);
+        return p && /^\d{4}$/.test(p) ? p : '1234';
+      }
+
+      function obtenerWhatsAppDueno() {
+        if (state.isUrlCollabMode && state.urlOverrideWa) {
+          return state.urlOverrideWa;
+        }
+        return (SafeStorage.getItem(KEYS.WA) || '').replace(/[^\d]/g, '');
+      }
+
+      /* ========================================================================
+         6. PARÁMETROS URL Y MODO COLABORADOR / DUEÑO
+         ======================================================================== */
+      function leerParametrosURL() {
+        try {
+          const params = new URLSearchParams(window.location.search || '');
+          if (params.get('modo') === 'colaborador') {
+            state.isUrlCollabMode = true;
+            const wa = (params.get('wa') || '').replace(/[^\d]/g, '');
+            if (wa) state.urlOverrideWa = wa;
+
+            const tasasParam = params.get('tasas');
+            if (tasasParam) {
+              const decoded = fromBase64Utf8(tasasParam);
+              if (decoded) {
+                const parsed = JSON.parse(decoded);
+                if (parsed && typeof parsed === 'object') {
+                  const clean = crearTasasPorDefecto();
+                  DIAS_SEMANA.forEach(function (d) {
+                    if (parsed[d]) {
+                      clean[d] = { bcv: num(parsed[d].bcv), bodegon: num(parsed[d].bodegon) };
+                    }
+                  });
+                  state.urlOverrideRates = clean;
+                }
+              }
+            }
+          }
+        } catch (e) {
+          // Continuar sin romper la app si la URL tiene parámetros inválidos
+        }
+      }
+
+      function aplicarVisibilidadPorModo() {
+        const esColab = state.isUrlCollabMode || state.isPreviewCollabMode;
+        byId('previewBanner').classList.toggle('hidden', !state.isPreviewCollabMode);
+        byId('mainTabs').classList.toggle('hidden', esColab);
+        byId('btnGuardarDirecto').classList.toggle('hidden', esColab);
+        byId('headerSubtitle').textContent = esColab
+          ? 'Formulario de Cierre Diario (Colaborador)'
+          : 'Control de Cierre Diario y Dashboard Semanal';
+
+        if (esColab) {
+          byId('viewForm').classList.remove('hidden');
+          byId('viewPin').classList.add('hidden');
+          byId('viewOwner').classList.add('hidden');
+        } else {
+          renderMainTabs();
+        }
+      }
+
+      function renderMainTabs() {
+        const isForm = state.activeMainTab === 'form';
+        byId('tabForm').classList.toggle('active', isForm);
+        byId('tabOwner').classList.toggle('active', !isForm);
+        byId('viewForm').classList.toggle('hidden', !isForm);
+
+        if (isForm) {
+          byId('viewPin').classList.add('hidden');
+          byId('viewOwner').classList.add('hidden');
+        } else if (state.isOwnerUnlocked) {
+          byId('viewPin').classList.add('hidden');
+          byId('viewOwner').classList.remove('hidden');
+          renderActiveOwnerSubtab();
+        } else {
+          byId('viewPin').classList.remove('hidden');
+          byId('viewOwner').classList.add('hidden');
+          actualizarVistaPin();
+        }
+      }
+
+      window.switchMainTab = function (tab) {
+        if (state.isUrlCollabMode || state.isPreviewCollabMode) return;
+        state.activeMainTab = tab;
+        renderMainTabs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.switchOwnerSubtab = function (sub) {
+        state.activeOwnerSubtab = sub;
+        const map = {
+          dash: ['subDash', 'ownerSubDash'],
+          rates: ['subRates', 'ownerSubRates'],
+          db: ['subDb', 'ownerSubDb'],
+          settings: ['subSettings', 'ownerSubSettings']
+        };
+        Object.keys(map).forEach(function (k) {
+          byId(map[k][0]).classList.toggle('active', k === sub);
+          byId(map[k][1]).classList.toggle('hidden', k !== sub);
+        });
+        renderActiveOwnerSubtab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      function renderActiveOwnerSubtab() {
+        try {
+          if (state.activeOwnerSubtab === 'dash') renderDashboard();
+          if (state.activeOwnerSubtab === 'rates') renderEditorTasas();
+          if (state.activeOwnerSubtab === 'db') renderBaseDeDatos();
+          if (state.activeOwnerSubtab === 'settings') renderAjustes();
+        } catch (e) {
+          mostrarToast('Error al actualizar la vista.', 'error');
+        }
+      }
+
+      /* ========================================================================
+         7. TAMAÑO DE LETRA DINÁMICO (ACCESIBILIDAD)
+         ======================================================================== */
+      window.setFontSize = function (px) {
+        const size = [18, 21, 24].indexOf(px) !== -1 ? px : 18;
+        document.documentElement.style.setProperty('--base-font', size + 'px');
+        SafeStorage.setItem(KEYS.FONT, String(size));
+        [18, 21, 24].forEach(function (v) {
+          const btn = byId('fontBtn' + v);
+          if (btn) btn.classList.toggle('active', v === size);
+        });
+      };
+
+      /* ========================================================================
+         8. FORMULARIO: DETECCIÓN AUTOMÁTICA DE DÍA + SEMANA + TASAS + CÁLCULOS
+         ======================================================================== */
+      function obtenerFechaActivaFormulario() {
+        const val = byId('inputFecha').value;
+        return /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : hoyLocalYYYYMMDD();
+      }
+
+      function obtenerTasasDelDiaActual() {
+        const fecha = obtenerFechaActivaFormulario();
+        const dia = obtenerDiaDesdeFechaLocal(fecha);
+        const tasas = obtenerTasas();
+        const t = tasas[dia] || { bcv: 0, bodegon: 0 };
+        return { fecha: fecha, dia: dia, bcv: num(t.bcv), bodegon: num(t.bodegon) };
+      }
+
+      /**
+       * Actualiza automáticamente el Día, la Semana (número + rango) y las Tasas
+       * bloqueadas cada vez que cambia la fecha.
+       */
+      function actualizarInfoFechaAutomatica() {
+        const t = obtenerTasasDelDiaActual();
+        const sem = obtenerSemanaISO(t.fecha);
+
+        byId('autoDiaValor').textContent = t.dia;
+        byId('autoSemanaValor').textContent = sem.etiqueta;
+        byId('autoSemanaRango').textContent = sem.codigo + ' • Del ' + sem.rango;
+
+        byId('lockedRatesTitle').textContent = '🔒 Tasas asignadas para ' + t.dia;
+        byId('displayTasaBcv').textContent = t.bcv.toFixed(2);
+        byId('displayTasaBodegon').textContent = t.bodegon.toFixed(2);
+
+        const faltanTasas = t.bodegon <= 0 || t.bcv <= 0;
+        byId('rateMissingAlert').classList.toggle('hidden', !faltanTasas);
+        byId('btnEnviarWa').disabled = faltanTasas;
+        byId('btnCopiarReporte').disabled = faltanTasas;
+        byId('btnGuardarDirecto').disabled = faltanTasas;
+      }
+
+      function leerFormularioActual() {
+        const t = obtenerTasasDelDiaActual();
+        return construirRegistro({
+          fecha: t.fecha,
+          dia: t.dia,
+          tasaBcv: t.bcv,
+          tasaBodegon: t.bodegon,
+          efectivo: num(byId('inpEfectivo').value),
+          pagoMovil: num(byId('inpPagoMovil').value),
+          puntoVzla: num(byId('inpPuntoVzla').value),
+          puntoTesoro: num(byId('inpPuntoTesoro').value),
+          puntoBnc: num(byId('inpPuntoBnc').value),
+          biopago: num(byId('inpBiopago').value),
+          divisas: num(byId('inpDivisas').value)
+        });
+      }
+
+      window.calcularFormulario = function () {
+        const d = leerFormularioActual();
+        byId('resTotalBs').textContent = fmtBs(d.totalBs);
+        byId('resBsDiv').textContent = fmtUsd(d.totalBsDivBodegon);
+        byId('resDivEfec').textContent = fmtUsd(d.divisas);
+        byId('resTotalUsdBodegon').textContent = fmtUsd(d.totalUsdBodegon);
+        byId('resTotalUsdBcv').textContent = fmtUsd(d.totalUsdBcv);
+      };
+
+      function alCambiarFecha() {
+        actualizarInfoFechaAutomatica();
+        window.calcularFormulario();
+      }
+
+      function generarTextoYCodigoWhatsApp(d) {
+        const payload = {
+          fecha: d.fecha,
+          dia: d.dia,
+          semanaCodigo: d.semanaCodigo,
+          tasaBcv: d.tasaBcv,
+          tasaBodegon: d.tasaBodegon,
+          efectivo: d.efectivo,
+          pagoMovil: d.pagoMovil,
+          puntoVzla: d.puntoVzla,
+          puntoTesoro: d.puntoTesoro,
+          puntoBnc: d.puntoBnc,
+          biopago: d.biopago,
+          divisas: d.divisas
+        };
+        const codigo = 'CIERRE:' + toBase64Utf8(JSON.stringify(payload));
+        const texto =
+          '*CIERRE BODEGÓN EL RINCÓN DEL OCHO*\n' +
+          '📅 ' + d.semanaEtiqueta + ' (' + d.semanaCodigo + ')\n' +
+          '🗓️ Fecha: ' + d.fecha + ' (' + d.dia + ')\n' +
+          '🔒 Tasa BCV: ' + d.tasaBcv.toFixed(2) + ' | Tasa Bodegón: ' + d.tasaBodegon.toFixed(2) + '\n\n' +
+          '• Efectivo Bs.: ' + d.efectivo.toFixed(2) + '\n' +
+          '• Pago Móvil Bs.: ' + d.pagoMovil.toFixed(2) + '\n' +
+          '• Punto Venezuela: ' + d.puntoVzla.toFixed(2) + '\n' +
+          '• Punto Tesoro: ' + d.puntoTesoro.toFixed(2) + '\n' +
+          '• Punto BNC: ' + d.puntoBnc.toFixed(2) + '\n' +
+          '• Biopago Venezuela: ' + d.biopago.toFixed(2) + '\n' +
+          '• Divisas ($): $' + d.divisas.toFixed(2) + '\n\n' +
+          '*Total Bolívares:* ' + fmtBs(d.totalBs) + '\n' +
+          '*TOTAL VENTAS ($ Bodegón):* ' + fmtUsd(d.totalUsdBodegon) + '\n' +
+          '_Referencia BCV:_ ' + fmtUsd(d.totalUsdBcv) + '\n\n' +
+          'Código para cargar:\n' + codigo;
+        return { texto: texto, codigo: codigo };
+      }
+
+      window.enviarPorWhatsApp = function () {
+        const d = leerFormularioActual();
+        if (d.tasaBodegon <= 0 || d.tasaBcv <= 0) {
+          mostrarToast('⚠️ Faltan las tasas asignadas para ' + d.dia + '.', 'error');
+          return;
+        }
+        const rep = generarTextoYCodigoWhatsApp(d);
+        const wa = obtenerWhatsAppDueno();
+        const base = wa ? ('https://wa.me/' + wa + '?text=') : 'https://wa.me/?text=';
+        const url = base + encodeURIComponent(rep.texto);
+        copiarTextoSeguro(rep.texto);
+        window.open(url, '_blank');
+        mostrarToast('✅ Reporte listo y abierto en WhatsApp.');
+      };
+
+      window.copiarReporteFormulario = function () {
+        const d = leerFormularioActual();
+        if (d.tasaBodegon <= 0 || d.tasaBcv <= 0) {
+          mostrarToast('⚠️ Faltan las tasas asignadas para ' + d.dia + '.', 'error');
+          return;
+        }
+        const rep = generarTextoYCodigoWhatsApp(d);
+        if (copiarTextoSeguro(rep.texto)) {
+          mostrarToast('📋 Reporte y código copiados al portapapeles.');
+        } else {
+          mostrarToast('⚠️ No se pudo copiar automáticamente.', 'error');
+        }
+      };
+
+      window.guardarDirectoDueno = function () {
+        const d = leerFormularioActual();
+        if (d.tasaBodegon <= 0 || d.tasaBcv <= 0) {
+          mostrarToast('⚠️ Configura primero las tasas para ' + d.dia + '.', 'error');
+          return;
+        }
+        const lista = obtenerRegistros();
+        lista.push(d);
+        guardarRegistros(lista);
+        state.selectedDashWeek = d.semanaCodigo;
+        mostrarToast('💾 Guardado: ' + d.dia + ' ' + d.fecha + ' (' + d.semanaCodigo + ')');
+      };
+
+      window.limpiarMontosFormulario = function () {
+        ['inpEfectivo', 'inpPagoMovil', 'inpPuntoVzla', 'inpPuntoTesoro', 'inpPuntoBnc', 'inpBiopago', 'inpDivisas']
+          .forEach(function (id) { byId(id).value = '0'; });
+        window.calcularFormulario();
+        mostrarToast('🧹 Montos reiniciados a 0.');
+      };
+
+      /* ========================================================================
+         9. SEGURIDAD PIN (PANEL DUEÑO)
+         ======================================================================== */
+      function actualizarVistaPin() {
+        for (let i = 0; i < 4; i++) {
+          byId('pinDot' + i).classList.toggle('filled', i < state.pinBuffer.length);
+        }
+        const hint = byId('pinHint');
+        if (hint) {
+          hint.textContent = obtenerPin() === '1234'
+            ? 'PIN inicial por defecto: 1234'
+            : 'Ingresa tu PIN personalizado de 4 dígitos';
+        }
+      }
+
+      window.pinPush = function (digit) {
+        if (state.pinBuffer.length >= 4) return;
+        state.pinBuffer += String(digit);
+        actualizarVistaPin();
+        if (state.pinBuffer.length === 4) {
+          setTimeout(window.pinSubmit, 120);
+        }
+      };
+
+      window.pinBackspace = function () {
+        state.pinBuffer = state.pinBuffer.slice(0, -1);
+        actualizarVistaPin();
+      };
+
+      window.pinSubmit = function () {
+        if (state.pinBuffer === obtenerPin()) {
+          state.isOwnerUnlocked = true;
+          state.pinBuffer = '';
+          actualizarVistaPin();
+          renderMainTabs();
+          mostrarToast('🔓 Panel Dueño desbloqueado.');
+        } else {
+          state.pinBuffer = '';
+          actualizarVistaPin();
+          mostrarToast('❌ PIN incorrecto. Intenta de nuevo.', 'error');
+        }
+      };
+
+      /* ========================================================================
+         10. SUB-PESTAÑA 1: DASHBOARD SEMANAL Y GRÁFICO DE TENDENCIAS
+         ======================================================================== */
+      function agruparPorSemanas(registros) {
+        const map = {};
+        registros.forEach(function (r) {
+          const code = r.semanaCodigo || 'SIN-SEM';
+          if (!map[code]) {
+            map[code] = {
+              codigo: code,
+              etiqueta: r.semanaEtiqueta || code,
+              rango: r.semanaRango || '',
+              registros: [],
+              totalBs: 0,
+              totalDivisas: 0,
+              totalUsdBodegon: 0,
+              totalUsdBcv: 0
+            };
+          }
+          map[code].registros.push(r);
+          map[code].totalBs += r.totalBs;
+          map[code].totalDivisas += r.divisas;
+          map[code].totalUsdBodegon += r.totalUsdBodegon;
+          map[code].totalUsdBcv += r.totalUsdBcv;
+        });
+
+        return Object.keys(map)
+          .sort(function (a, b) { return b.localeCompare(a); })
+          .map(function (k) { return map[k]; });
+      }
+
+      window.alCambiarSemanaDashboard = function () {
+        state.selectedDashWeek = byId('dashWeekSelect').value;
+        renderDashboard();
+      };
+
+      window.seleccionarSemanaDesdeComparativo = function (code) {
+        state.selectedDashWeek = code;
+        renderDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      /**
+       * Construye un gráfico SVG de alto contraste con las ventas semanales en $,
+       * una línea de tendencia por regresión lineal y una línea de promedio semanal.
+       */
+      function renderGraficoTendenciaSemanal(semanas, codigoActual) {
+        const cont = byId('dashTrendChart');
+        if (!cont) return;
+
+        if (!semanas || semanas.length === 0) {
+          cont.innerHTML = '';
+          return;
+        }
+
+        // Orden cronológico (izquierda: semana más antigua -> derecha: más reciente)
+        const crono = semanas.slice().reverse();
+        const n = crono.length;
+
+        let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+        let maxDataY = 0;
+        for (let i = 0; i < n; i++) {
+          const y = crono[i].totalUsdBodegon;
+          sumX += i;
+          sumY += y;
+          sumXY += i * y;
+          sumX2 += i * i;
+          if (y > maxDataY) maxDataY = y;
+        }
+
+        const avgY = sumY / n;
+        let slope = 0;
+        let intercept = avgY;
+        if (n >= 2) {
+          const denom = (n * sumX2) - (sumX * sumX);
+          if (denom !== 0) {
+            slope = ((n * sumXY) - (sumX * sumY)) / denom;
+            intercept = (sumY - (slope * sumX)) / n;
+          }
+        }
+
+        const trendStart = Math.max(0, intercept);
+        const trendEnd = Math.max(0, (slope * (n - 1)) + intercept);
+        const rawMax = Math.max(maxDataY, trendStart, trendEnd, avgY, 10);
+        const maxY = rawMax * 1.18;
+
+        const svgW = Math.max(540, n * 105);
+        const svgH = 290;
+        const padL = 68;
+        const padR = 34;
+        const padT = 36;
+        const padB = 54;
+        const plotW = svgW - padL - padR;
+        const plotH = svgH - padT - padB;
+
+        const mapX = function (idx) {
+          if (n === 1) return padL + (plotW / 2);
+          return padL + ((idx / (n - 1)) * plotW);
+        };
+        const mapY = function (val) {
+          const clamped = Math.max(0, Math.min(maxY, val));
+          return padT + plotH - ((clamped / maxY) * plotH);
+        };
+
+        // Cuadrícula horizontal
+        let gridSvg = '';
+        const steps = 3;
+        for (let s = 0; s <= steps; s++) {
+          const valNivel = (maxY / steps) * s;
+          const yPos = mapY(valNivel);
+          gridSvg +=
+            '<line x1="' + padL + '" y1="' + yPos.toFixed(1) + '" x2="' + (svgW - padR) + '" y2="' + yPos.toFixed(1) + '" stroke="#2e2e2e" stroke-width="1.5" stroke-dasharray="4 4" />' +
+            '<text x="' + (padL - 10) + '" y="' + (yPos + 5).toFixed(1) + '" fill="#c8c8c8" font-size="14" font-weight="700" text-anchor="end">$' + Math.round(valNivel) + '</text>';
+        }
+
+        // Línea de promedio semanal (azul punteada)
+        const yAvg = mapY(avgY);
+        const avgSvg =
+          '<line x1="' + padL + '" y1="' + yAvg.toFixed(1) + '" x2="' + (svgW - padR) + '" y2="' + yAvg.toFixed(1) + '" stroke="#40c4ff" stroke-width="2.5" stroke-dasharray="4 6" />';
+
+        // Coordenadas de puntos semanales
+        const coords = crono.map(function (s, idx) {
+          return {
+            x: mapX(idx),
+            y: mapY(s.totalUsdBodegon),
+            sem: s
+          };
+        });
+
+        let salesLineSvg = '';
+        if (n >= 2) {
+          const pts = coords.map(function (c) { return c.x.toFixed(1) + ',' + c.y.toFixed(1); }).join(' ');
+          const areaPts =
+            coords[0].x.toFixed(1) + ',' + (padT + plotH).toFixed(1) + ' ' +
+            pts + ' ' +
+            coords[n - 1].x.toFixed(1) + ',' + (padT + plotH).toFixed(1);
+          salesLineSvg =
+            '<polygon points="' + areaPts + '" fill="rgba(0, 230, 118, 0.12)" />' +
+            '<polyline points="' + pts + '" fill="none" stroke="#00e676" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />';
+        }
+
+        // Línea de tendencia (regresión lineal en ámbar discontinua)
+        let trendLineSvg = '';
+        if (n >= 2) {
+          trendLineSvg =
+            '<line x1="' + mapX(0).toFixed(1) + '" y1="' + mapY(trendStart).toFixed(1) +
+            '" x2="' + mapX(n - 1).toFixed(1) + '" y2="' + mapY(trendEnd).toFixed(1) +
+            '" stroke="#ffb300" stroke-width="3.5" stroke-dasharray="10 7" stroke-linecap="round" />';
+        }
+
+        // Puntos interactivos y etiquetas
+        let pointsSvg = '';
+        coords.forEach(function (c) {
+          const isSel = c.sem.codigo === codigoActual;
+          const shortCode = c.sem.codigo.indexOf('-') !== -1 ? c.sem.codigo.split('-')[1] : c.sem.codigo;
+          const labelY = Math.max(20, c.y - 16);
+          const ringSvg = isSel
+            ? '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="13" fill="none" stroke="#40c4ff" stroke-width="3.5" />'
+            : '';
+          const dotFill = isSel ? '#ffffff' : '#00e676';
+          const dotStroke = isSel ? '#00e676' : '#000000';
+
+          pointsSvg +=
+            '<g class="trend-point-group" onclick="seleccionarSemanaDesdeComparativo(\'' + escapeHtml(c.sem.codigo) + '\')">' +
+              '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="26" fill="transparent" />' +
+              ringSvg +
+              '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="7.5" fill="' + dotFill + '" stroke="' + dotStroke + '" stroke-width="3" />' +
+              '<text x="' + c.x.toFixed(1) + '" y="' + labelY.toFixed(1) + '" fill="#ffffff" font-size="15" font-weight="900" text-anchor="middle" style="paint-order:stroke; stroke:#000000; stroke-width:5px;">$' + Math.round(c.sem.totalUsdBodegon) + '</text>' +
+              '<text x="' + c.x.toFixed(1) + '" y="' + (svgH - 26) + '" fill="' + (isSel ? '#40c4ff' : '#ffffff') + '" font-size="15" font-weight="900" text-anchor="middle">' + escapeHtml(shortCode) + '</text>' +
+              '<text x="' + c.x.toFixed(1) + '" y="' + (svgH - 8) + '" fill="#c8c8c8" font-size="12" font-weight="700" text-anchor="middle">' + escapeHtml(c.sem.rango.split(' al ')[0] || '') + '</text>' +
+            '</g>';
+        });
+
+        let trendPillHtml = '<span class="delta-pill delta-flat" style="margin-top:0;">Registra 2+ semanas para ver tendencia</span>';
+        if (n >= 2) {
+          if (slope > 2) {
+            trendPillHtml = '<span class="delta-pill delta-up" style="margin-top:0;">📈 Tendencia al alza (+$' + slope.toFixed(2) + ' / sem)</span>';
+          } else if (slope < -2) {
+            trendPillHtml = '<span class="delta-pill delta-down" style="margin-top:0;">📉 Tendencia a la baja (-$' + Math.abs(slope).toFixed(2) + ' / sem)</span>';
+          } else {
+            trendPillHtml = '<span class="delta-pill delta-flat" style="margin-top:0;">➡️ Tendencia estable (' + (slope >= 0 ? '+' : '-') + '$' + Math.abs(slope).toFixed(2) + ' / sem)</span>';
+          }
+        }
+
+        cont.innerHTML =
+          '<div class="trend-box">' +
+            '<div class="trend-status-row">' +
+              trendPillHtml +
+              '<span style="font-size:0.86em; font-weight:800; color:var(--blue);">Promedio: ' + fmtUsd(avgY) + '</span>' +
+            '</div>' +
+            '<div class="trend-legend">' +
+              '<span class="trend-legend-item"><span class="legend-line sales"></span>Ventas ($)</span>' +
+              '<span class="trend-legend-item"><span class="legend-line trend"></span>Línea de tendencia</span>' +
+              '<span class="trend-legend-item"><span class="legend-line avg"></span>Promedio semanal</span>' +
+            '</div>' +
+            '<div class="trend-scroll">' +
+              '<svg class="trend-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="min-width:' + (n > 5 ? svgW + 'px' : '100%') + ';" role="img" aria-label="Gráfico de ventas semanales y línea de tendencia">' +
+                gridSvg +
+                avgSvg +
+                salesLineSvg +
+                trendLineSvg +
+                pointsSvg +
+              '</svg>' +
+            '</div>' +
+            '<p class="trend-note">Toca cualquier punto del gráfico para inspeccionar esa semana.</p>' +
+          '</div>';
+      }
+
+      function renderDashboard() {
+        const registros = obtenerRegistros();
+        const semanas = agruparPorSemanas(registros);
+        const sel = byId('dashWeekSelect');
+        sel.innerHTML = '';
+
+        if (semanas.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Sin registros aún';
+          sel.appendChild(opt);
+          byId('dashKpis').innerHTML = '<p style="color:var(--muted); margin-top:12px;">Aún no hay ventas cargadas. Registra un día o importa un cierre desde WhatsApp.</p>';
+          byId('dashDailyList').innerHTML = '<p style="color:var(--muted);">Sin datos diarios.</p>';
+          byId('dashMethodsList').innerHTML = '<p style="color:var(--muted);">Sin desglose disponible.</p>';
+          byId('dashTrendChart').innerHTML = '';
+          byId('dashWeeksCompare').innerHTML = '<p style="color:var(--muted);">Sin semanas para comparar.</p>';
+          return;
+        }
+
+        semanas.forEach(function (s) {
+          const opt = document.createElement('option');
+          opt.value = s.codigo;
+          opt.textContent = s.etiqueta + ' (' + s.codigo + ') • ' + s.rango;
+          sel.appendChild(opt);
+        });
+
+        const existe = semanas.some(function (s) { return s.codigo === state.selectedDashWeek; });
+        if (!existe) {
+          state.selectedDashWeek = semanas[0].codigo;
+        }
+        sel.value = state.selectedDashWeek;
+
+        const idxActual = semanas.findIndex(function (s) { return s.codigo === state.selectedDashWeek; });
+        const actual = semanas[idxActual];
+        const anterior = semanas[idxActual + 1] || null;
+
+        let deltaHtml = '<span class="delta-pill delta-flat">Primera semana registrada</span>';
+        if (anterior && anterior.totalUsdBodegon > 0) {
+          const pct = ((actual.totalUsdBodegon - anterior.totalUsdBodegon) / anterior.totalUsdBodegon) * 100;
+          const signo = pct >= 0 ? '+' : '';
+          const cls = pct > 0.5 ? 'delta-up' : (pct < -0.5 ? 'delta-down' : 'delta-flat');
+          deltaHtml = '<span class="delta-pill ' + cls + '">' + signo + pct.toFixed(1) + '% vs ' + escapeHtml(anterior.codigo) + '</span>';
+        }
+
+        const porDia = {};
+        DIAS_SEMANA.forEach(function (d) {
+          porDia[d] = { totalUsd: 0, totalBs: 0, count: 0, fecha: '' };
+        });
+        actual.registros.forEach(function (r) {
+          if (!porDia[r.dia]) porDia[r.dia] = { totalUsd: 0, totalBs: 0, count: 0, fecha: '' };
+          porDia[r.dia].totalUsd += r.totalUsdBodegon;
+          porDia[r.dia].totalBs += r.totalBs;
+          porDia[r.dia].count += 1;
+          porDia[r.dia].fecha = r.fecha;
+        });
+
+        let diasConVenta = 0;
+        let mejorDia = '--';
+        let mejorMonto = 0;
+        DIAS_SEMANA.forEach(function (d) {
+          if (porDia[d].count > 0) {
+            diasConVenta++;
+            if (porDia[d].totalUsd >= mejorMonto) {
+              mejorMonto = porDia[d].totalUsd;
+              mejorDia = d;
+            }
+          }
+        });
+        const promedioDiario = diasConVenta > 0 ? actual.totalUsdBodegon / diasConVenta : 0;
+
+        byId('dashKpis').innerHTML =
+          '<div class="kpi-grid">' +
+            '<div class="kpi-box full">' +
+              '<span class="kpi-label">TOTAL VENTAS (' + escapeHtml(actual.etiqueta) + ')</span>' +
+              '<span class="kpi-val">' + fmtUsd(actual.totalUsdBodegon) + '</span>' +
+              '<span class="kpi-sub">Referencia BCV: ' + fmtUsd(actual.totalUsdBcv) + '</span>' +
+              '<div>' + deltaHtml + '</div>' +
+            '</div>' +
+            '<div class="kpi-box">' +
+              '<span class="kpi-label">Total Bolívares</span>' +
+              '<span class="kpi-val">' + fmtBs(actual.totalBs) + '</span>' +
+            '</div>' +
+            '<div class="kpi-box">' +
+              '<span class="kpi-label">Divisas Efectivo</span>' +
+              '<span class="kpi-val">' + fmtUsd(actual.totalDivisas) + '</span>' +
+            '</div>' +
+            '<div class="kpi-box">' +
+              '<span class="kpi-label">Promedio Diario</span>' +
+              '<span class="kpi-val">' + fmtUsd(promedioDiario) + '</span>' +
+            '</div>' +
+            '<div class="kpi-box">' +
+              '<span class="kpi-label">Mejor Día (' + diasConVenta + '/7 días)</span>' +
+              '<span class="kpi-val">' + escapeHtml(mejorDia) + '</span>' +
+            '</div>' +
+          '</div>';
+
+        const maxDiaUsd = Math.max(mejorMonto, 1);
+        let dailyHtml = '';
+        DIAS_SEMANA.forEach(function (d) {
+          const info = porDia[d];
+          if (info.count > 0) {
+            const pctBar = Math.min(100, Math.round((info.totalUsd / maxDiaUsd) * 100));
+            dailyHtml +=
+              '<div class="day-card">' +
+                '<div class="day-card-top">' +
+                  '<span>✅ ' + d + ' <small style="color:var(--muted);">(' + escapeHtml(info.fecha) + ')</small></span>' +
+                  '<span style="color:var(--green);">' + fmtUsd(info.totalUsd) + '</span>' +
+                '</div>' +
+                '<div class="item-detail">Bolívares: ' + fmtBs(info.totalBs) + '</div>' +
+                '<div class="bar-track"><div class="bar-fill" style="width:' + pctBar + '%;"></div></div>' +
+              '</div>';
+          } else {
+            dailyHtml +=
+              '<div class="day-card pending">' +
+                '<div class="day-card-top">' +
+                  '<span style="color:var(--muted);">⬜ ' + d + '</span>' +
+                  '<span style="color:var(--muted); font-size:0.85em;">Pendiente</span>' +
+                '</div>' +
+              '</div>';
+          }
+        });
+        byId('dashDailyList').innerHTML = dailyHtml;
+
+        const sumMetodos = {
+          efectivo: { label: 'Efectivo Bs.', bs: 0, usd: 0 },
+          pagoMovil: { label: 'Pago Móvil Bs.', bs: 0, usd: 0 },
+          puntoVzla: { label: 'Punto Venezuela', bs: 0, usd: 0 },
+          puntoTesoro: { label: 'Punto Tesoro', bs: 0, usd: 0 },
+          puntoBnc: { label: 'Punto BNC', bs: 0, usd: 0 },
+          biopago: { label: 'Biopago Venezuela', bs: 0, usd: 0 },
+          divisas: { label: 'Divisas Efectivo ($)', bs: 0, usd: 0 }
+        };
+
+        actual.registros.forEach(function (r) {
+          const tb = r.tasaBodegon > 0 ? r.tasaBodegon : 1;
+          sumMetodos.efectivo.bs += r.efectivo;
+          sumMetodos.efectivo.usd += r.efectivo / tb;
+          sumMetodos.pagoMovil.bs += r.pagoMovil;
+          sumMetodos.pagoMovil.usd += r.pagoMovil / tb;
+          sumMetodos.puntoVzla.bs += r.puntoVzla;
+          sumMetodos.puntoVzla.usd += r.puntoVzla / tb;
+          sumMetodos.puntoTesoro.bs += r.puntoTesoro;
+          sumMetodos.puntoTesoro.usd += r.puntoTesoro / tb;
+          sumMetodos.puntoBnc.bs += r.puntoBnc;
+          sumMetodos.puntoBnc.usd += r.puntoBnc / tb;
+          sumMetodos.biopago.bs += r.biopago;
+          sumMetodos.biopago.usd += r.biopago / tb;
+          sumMetodos.divisas.usd += r.divisas;
+        });
+
+        const totalBaseUsd = actual.totalUsdBodegon > 0 ? actual.totalUsdBodegon : 1;
+        let metHtml = '';
+        Object.keys(sumMetodos).forEach(function (k) {
+          const m = sumMetodos[k];
+          const pct = Math.min(100, (m.usd / totalBaseUsd) * 100);
+          const detalle = k === 'divisas'
+            ? fmtUsd(m.usd)
+            : (fmtBs(m.bs) + ' (' + fmtUsd(m.usd) + ')');
+          metHtml +=
+            '<div class="day-card">' +
+              '<div class="day-card-top">' +
+                '<span>' + m.label + '</span>' +
+                '<span style="color:var(--amber);">' + pct.toFixed(1) + '%</span>' +
+              '</div>' +
+              '<div class="item-detail">' + detalle + '</div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%; background-color:var(--amber);"></div></div>' +
+            '</div>';
+        });
+        byId('dashMethodsList').innerHTML = metHtml;
+
+        // Gráfico de tendencias + listado comparativo
+        renderGraficoTendenciaSemanal(semanas, actual.codigo);
+
+        const maxSemUsd = semanas.reduce(function (mx, s) {
+          return Math.max(mx, s.totalUsdBodegon);
+        }, 1);
+        let cmpHtml = '';
+        semanas.forEach(function (s) {
+          const pct = Math.min(100, Math.round((s.totalUsdBodegon / maxSemUsd) * 100));
+          const selCls = s.codigo === actual.codigo ? ' selected' : '';
+          cmpHtml +=
+            '<button type="button" class="week-btn-card' + selCls + '" onclick="seleccionarSemanaDesdeComparativo(\'' + escapeHtml(s.codigo) + '\')">' +
+              '<div class="day-card-top">' +
+                '<span>' + escapeHtml(s.etiqueta) + ' (' + escapeHtml(s.codigo) + ')</span>' +
+                '<span style="color:var(--green);">' + fmtUsd(s.totalUsdBodegon) + '</span>' +
+              '</div>' +
+              '<div class="item-detail">Rango: ' + escapeHtml(s.rango) + ' • ' + s.registros.length + ' cierre(s)</div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%; background-color:var(--blue);"></div></div>' +
+            '</button>';
+        });
+        byId('dashWeeksCompare').innerHTML = cmpHtml;
+      }
+
+      /* ========================================================================
+         11. SUB-PESTAÑA 2: TASAS SEMANALES Y ENLACE COLABORADOR
+         ======================================================================== */
+      function renderEditorTasas() {
+        const tasas = obtenerTasas();
+        let html = '';
+        DIAS_SEMANA.forEach(function (dia, idx) {
+          const t = tasas[dia] || { bcv: 0, bodegon: 0 };
+          html +=
+            '<div class="rate-day-row">' +
+              '<div class="rate-day-title">' + dia + '</div>' +
+              '<div class="grid-2">' +
+                '<div>' +
+                  '<label class="first" for="rateBcv_' + idx + '">Tasa BCV</label>' +
+                  '<input type="number" id="rateBcv_' + idx + '" inputmode="decimal" step="0.01" value="' + t.bcv + '" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="first" for="rateBod_' + idx + '">Tasa Bodegón</label>' +
+                  '<input type="number" id="rateBod_' + idx + '" inputmode="decimal" step="0.01" value="' + t.bodegon + '" />' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        });
+        byId('ratesEditorContainer').innerHTML = html;
+        actualizarVistaEnlaceColaborador();
+      }
+
+      window.aplicarTasasATodosLosDias = function () {
+        const bcv = num(byId('quickBcv').value);
+        const bod = num(byId('quickBodegon').value);
+        if (bcv <= 0 && bod <= 0) {
+          mostrarToast('⚠️ Escribe al menos una tasa válida arriba.', 'error');
+          return;
+        }
+        DIAS_SEMANA.forEach(function (_, idx) {
+          if (bcv > 0) byId('rateBcv_' + idx).value = bcv;
+          if (bod > 0) byId('rateBod_' + idx).value = bod;
+        });
+        mostrarToast('⚡ Tasas aplicadas a los 7 días. Pulsa Guardar Tasas.');
+      };
+
+      window.guardarTasasSemanales = function () {
+        const nuevo = {};
+        DIAS_SEMANA.forEach(function (dia, idx) {
+          nuevo[dia] = {
+            bcv: num(byId('rateBcv_' + idx).value),
+            bodegon: num(byId('rateBod_' + idx).value)
+          };
+        });
+        guardarTasas(nuevo);
+        actualizarInfoFechaAutomatica();
+        window.calcularFormulario();
+        actualizarVistaEnlaceColaborador();
+        mostrarToast('💾 Tasas guardadas y sincronizadas en el enlace.');
+      };
+
+      function construirEnlaceColaborador() {
+        const tasas = obtenerTasas();
+        const wa = obtenerWhatsAppDueno();
+        const base = (window.location.origin && window.location.origin !== 'null')
+          ? (window.location.origin + window.location.pathname)
+          : 'https://tu-usuario.github.io/bodegon/index.html';
+        const params = new URLSearchParams();
+        params.set('modo', 'colaborador');
+        if (wa) params.set('wa', wa);
+        params.set('tasas', toBase64Utf8(JSON.stringify(tasas)));
+        return base + '?' + params.toString();
+      }
+
+      function actualizarVistaEnlaceColaborador() {
+        const el = byId('collabLinkPreview');
+        if (el) el.value = construirEnlaceColaborador();
+      }
+
+      window.copiarEnlaceColaborador = function () {
+        const link = construirEnlaceColaborador();
+        byId('collabLinkPreview').value = link;
+        if (copiarTextoSeguro(link)) {
+          mostrarToast('📋 Enlace del colaborador copiado.');
+        } else {
+          mostrarToast('⚠️ Selecciona y copia el enlace del recuadro.', 'error');
+        }
+      };
+
+      window.enviarEnlacePorWhatsApp = function () {
+        const link = construirEnlaceColaborador();
+        const msg = 'Hola, aquí tienes el enlace actualizado con las tasas de la semana para cargar el cierre diario del Bodegón:\n\n' + link;
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      };
+
+      /* ========================================================================
+         12. SUB-PESTAÑA 3: BASE DE DATOS, IMPORTACIÓN WHATSAPP Y EXPORTACIÓN CSV
+         ======================================================================== */
+      window.importarDesdeWhatsApp = function () {
+        const raw = (byId('inputImportarWa').value || '').trim();
+        const match = raw.match(/CIERRE:([A-Za-z0-9+/=]+)/);
+        if (!match) {
+          mostrarToast('⚠️ No se encontró ningún código CIERRE:... válido.', 'error');
+          return;
+        }
+        try {
+          const jsonStr = fromBase64Utf8(match[1]);
+          const parsed = JSON.parse(jsonStr);
+          const reg = construirRegistro(parsed);
+          const lista = obtenerRegistros();
+          lista.push(reg);
+          guardarRegistros(lista);
+          byId('inputImportarWa').value = '';
+          state.selectedDashWeek = reg.semanaCodigo;
+          renderBaseDeDatos();
+          mostrarToast('✅ Cargado: ' + reg.dia + ' ' + reg.fecha + ' (' + fmtUsd(reg.totalUsdBodegon) + ')');
+        } catch (e) {
+          mostrarToast('⚠️ Error al leer el código. Asegúrate de copiarlo completo.', 'error');
+        }
+      };
+
+      function renderBaseDeDatos() {
+        const todos = obtenerRegistros();
+        const semanas = agruparPorSemanas(todos);
+        const sel = byId('dbWeekFilter');
+        const valorPrevio = sel.value || 'ALL';
+
+        sel.innerHTML = '<option value="ALL">Todas las semanas (' + todos.length + ' registros)</option>';
+        semanas.forEach(function (s) {
+          const opt = document.createElement('option');
+          opt.value = s.codigo;
+          opt.textContent = s.etiqueta + ' (' + s.codigo + ') • ' + s.registros.length + ' día(s)';
+          sel.appendChild(opt);
+        });
+
+        const existe = valorPrevio === 'ALL' || semanas.some(function (s) { return s.codigo === valorPrevio; });
+        sel.value = existe ? valorPrevio : 'ALL';
+        const filtro = sel.value;
+
+        const filtrados = filtro === 'ALL'
+          ? todos
+          : todos.filter(function (r) { return r.semanaCodigo === filtro; });
+
+        byId('btnLimpiarSemana').textContent = filtro === 'ALL'
+          ? '🗑️ Borrar Toda la Base de Datos'
+          : '🗑️ Limpiar Semana ' + filtro;
+
+        let sumBs = 0, sumDiv = 0, sumBod = 0, sumBcv = 0;
+        filtrados.forEach(function (r) {
+          sumBs += r.totalBs;
+          sumDiv += r.divisas;
+          sumBod += r.totalUsdBodegon;
+          sumBcv += r.totalUsdBcv;
+        });
+
+        byId('dbQuickSummary').innerHTML =
+          '<div class="card-green" style="margin-bottom:0;">' +
+            '<div class="summary-row"><span>Registros visibles:</span><strong>' + filtrados.length + '</strong></div>' +
+            '<div class="summary-row"><span>Total Bolívares:</span><strong>' + fmtBs(sumBs) + '</strong></div>' +
+            '<div class="summary-row"><span>Divisas Efectivo:</span><strong>' + fmtUsd(sumDiv) + '</strong></div>' +
+            '<div class="summary-row summary-total"><span>TOTAL ($ Bodegón):</span><strong>' + fmtUsd(sumBod) + '</strong></div>' +
+            '<div class="summary-row summary-bcv"><span>Referencia BCV:</span><strong>' + fmtUsd(sumBcv) + '</strong></div>' +
+          '</div>';
+
+        const cont = byId('dbRecordsList');
+        if (filtrados.length === 0) {
+          cont.innerHTML = '<div class="card"><p style="margin:0; color:var(--muted); text-align:center;">No hay registros en esta vista.</p></div>';
+          return;
+        }
+
+        const ordenados = filtrados.slice().sort(function (a, b) {
+          return b.fecha.localeCompare(a.fecha) || (b.id - a.id);
+        });
+
+        let html = '';
+        ordenados.forEach(function (r) {
+          html +=
+            '<div class="item-box">' +
+              '<span class="week-tag">📅 ' + escapeHtml(r.semanaEtiqueta) + ' (' + escapeHtml(r.semanaCodigo) + ')</span>' +
+              '<div class="day-card-top">' +
+                '<span>' + escapeHtml(r.dia) + ' ' + escapeHtml(r.fecha) + '</span>' +
+                '<span style="color:var(--green);">' + fmtUsd(r.totalUsdBodegon) + '</span>' +
+              '</div>' +
+              '<div class="item-detail">Tasas: BCV ' + r.tasaBcv.toFixed(2) + ' | Bodegón ' + r.tasaBodegon.toFixed(2) + ' • Ref. BCV: ' + fmtUsd(r.totalUsdBcv) + '</div>' +
+              '<div class="item-detail">Efectivo: ' + r.efectivo.toFixed(2) + ' | Pago Móvil: ' + r.pagoMovil.toFixed(2) + ' | Biopago: ' + r.biopago.toFixed(2) + '</div>' +
+              '<div class="item-detail">Puntos — Vzla: ' + r.puntoVzla.toFixed(2) + ' | Tesoro: ' + r.puntoTesoro.toFixed(2) + ' | BNC: ' + r.puntoBnc.toFixed(2) + '</div>' +
+              '<div class="item-detail"><strong>Total Bs.:</strong> ' + fmtBs(r.totalBs) + ' | <strong>Divisas:</strong> ' + fmtUsd(r.divisas) + '</div>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="confirmarEliminarRegistro(' + r.id + ')">🗑️ Eliminar este registro</button>' +
+            '</div>';
+        });
+        cont.innerHTML = html;
+      }
+
+      window.confirmarEliminarRegistro = function (id) {
+        abrirModal(
+          'Eliminar Registro',
+          '¿Deseas eliminar este cierre diario de tu base de datos? Esta acción no se puede deshacer.',
+          function () {
+            const nueva = obtenerRegistros().filter(function (r) { return r.id !== id; });
+            guardarRegistros(nueva);
+            renderBaseDeDatos();
+            mostrarToast('🗑️ Registro eliminado.');
+          }
+        );
+      };
+
+      window.confirmarLimpiarSemana = function () {
+        const filtro = byId('dbWeekFilter').value || 'ALL';
+        const titulo = filtro === 'ALL' ? 'Borrar Toda la Base de Datos' : ('Limpiar Semana ' + filtro);
+        const msg = filtro === 'ALL'
+          ? '¿Seguro que deseas borrar TODOS los registros guardados?'
+          : ('¿Seguro que deseas borrar todos los registros de la semana ' + filtro + '?');
+
+        abrirModal(titulo, msg, function () {
+          if (filtro === 'ALL') {
+            guardarRegistros([]);
+          } else {
+            const restante = obtenerRegistros().filter(function (r) { return r.semanaCodigo !== filtro; });
+            guardarRegistros(restante);
+          }
+          renderBaseDeDatos();
+          mostrarToast('🗑️ Limpieza completada.');
+        });
+      };
+
+      window.exportarCSV = function () {
+        const todos = obtenerRegistros();
+        const filtro = byId('dbWeekFilter').value || 'ALL';
+        const lista = filtro === 'ALL'
+          ? todos
+          : todos.filter(function (r) { return r.semanaCodigo === filtro; });
+
+        if (lista.length === 0) {
+          mostrarToast('⚠️ No hay registros para exportar.', 'error');
+          return;
+        }
+
+        const headers = [
+          'Semana_Codigo', 'Semana_Etiqueta', 'Fecha', 'Dia',
+          'Tasa_BCV', 'Tasa_Bodegon',
+          'Efectivo_Bs', 'Pago_Movil_Bs', 'Punto_Venezuela_Bs',
+          'Punto_Tesoro_Bs', 'Punto_BNC_Bs', 'Biopago_Venezuela_Bs',
+          'Divisas_USD', 'Total_Bs', 'Bs_en_USD_Bodegon',
+          'Total_Ventas_USD_Bodegon', 'Referencia_USD_BCV'
+        ];
+
+        const rows = lista.map(function (r) {
+          return [
+            r.semanaCodigo, '"' + r.semanaEtiqueta + '"', r.fecha, r.dia,
+            r.tasaBcv.toFixed(2), r.tasaBodegon.toFixed(2),
+            r.efectivo.toFixed(2), r.pagoMovil.toFixed(2), r.puntoVzla.toFixed(2),
+            r.puntoTesoro.toFixed(2), r.puntoBnc.toFixed(2), r.biopago.toFixed(2),
+            r.divisas.toFixed(2), r.totalBs.toFixed(2), r.totalBsDivBodegon.toFixed(2),
+            r.totalUsdBodegon.toFixed(2), r.totalUsdBcv.toFixed(2)
+          ].join(',');
+        });
+
+        const csvContent = '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
+        try {
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Bodegon_Ventas_' + (filtro === 'ALL' ? 'Completo' : filtro) + '.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          mostrarToast('📤 Archivo CSV descargado correctamente.');
+        } catch (e) {
+          mostrarToast('⚠️ No se pudo iniciar la descarga en este navegador.', 'error');
+        }
+      };
+
+      /* ========================================================================
+         13. SUB-PESTAÑA 4: AJUSTES Y VISTA PREVIA COLABORADOR
+         ======================================================================== */
+      function renderAjustes() {
+        byId('inputOwnerWa').value = obtenerWhatsAppDueno();
+        byId('inputNewPin').value = '';
+      }
+
+      window.guardarWhatsAppDueno = function () {
+        const clean = (byId('inputOwnerWa').value || '').replace(/[^\d]/g, '');
+        SafeStorage.setItem(KEYS.WA, clean);
+        byId('inputOwnerWa').value = clean;
+        actualizarVistaEnlaceColaborador();
+        mostrarToast(clean ? '📱 WhatsApp guardado: ' + clean : '📱 Número de WhatsApp borrado.');
+      };
+
+      window.guardarNuevoPin = function () {
+        const nuevo = (byId('inputNewPin').value || '').trim();
+        if (!/^\d{4}$/.test(nuevo)) {
+          mostrarToast('⚠️ El PIN debe tener exactamente 4 números.', 'error');
+          return;
+        }
+        SafeStorage.setItem(KEYS.PIN, nuevo);
+        byId('inputNewPin').value = '';
+        mostrarToast('🔑 PIN actualizado correctamente.');
+      };
+
+      window.activarVistaPreviaColaborador = function () {
+        state.isPreviewCollabMode = true;
+        aplicarVisibilidadPorModo();
+        actualizarInfoFechaAutomatica();
+        window.calcularFormulario();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.salirVistaPreviaColaborador = function () {
+        state.isPreviewCollabMode = false;
+        aplicarVisibilidadPorModo();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.cerrarSesionDueno = function () {
+        state.isOwnerUnlocked = false;
+        state.pinBuffer = '';
+        renderMainTabs();
+        mostrarToast('🔒 Sesión del Panel Dueño cerrada.');
+      };
+
+      window.confirmarRestaurarEjemplo = function () {
+        abrirModal(
+          'Restaurar Datos de Ejemplo',
+          'Esto reemplazará los registros actuales con los cierres de prueba (Semanas 48, 49, 50 y 51 de 2026) para probar el gráfico de tendencias. ¿Deseas continuar?',
+          function () {
+            const ej = crearRegistrosEjemplo();
+            guardarRegistros(ej);
+            state.selectedDashWeek = ej[ej.length - 1].semanaCodigo;
+            renderActiveOwnerSubtab();
+            mostrarToast('🔄 Datos de ejemplo restaurados.');
+          }
+        );
+      };
+
+      /* ========================================================================
+         14. INICIALIZACIÓN SEGURA AL CARGAR LA PÁGINA
+         ======================================================================== */
+      function initApp() {
+        try {
+          leerParametrosURL();
+
+          const savedFont = parseInt(SafeStorage.getItem(KEYS.FONT) || '18', 10);
+          window.setFontSize(savedFont);
+
+          const inputFecha = byId('inputFecha');
+          inputFecha.value = hoyLocalYYYYMMDD();
+          inputFecha.addEventListener('change', alCambiarFecha);
+          inputFecha.addEventListener('input', alCambiarFecha);
+          inputFecha.addEventListener('blur', alCambiarFecha);
+
+          obtenerTasas();
+          obtenerRegistros();
+
+          aplicarVisibilidadPorModo();
+          actualizarInfoFechaAutomatica();
+          window.calcularFormulario();
+        } catch (err) {
+          mostrarToast('⚠️ Error al iniciar la aplicación. Recarga la vista.', 'error');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
